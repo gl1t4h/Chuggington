@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Auto Video Loop</title>
+<style>
+  body { margin: 0; background: black; }
+  video { width: 100vw; height: 100vh; object-fit: cover; }
+</style>
+</head>
+<body>
+
+<video id="player" controls autoplay></video>
+
+<script>
+  const item = "chuggington_202608"; // archive.org item name
+  const metadataUrl = `https://archive.org/metadata/${item}`;
+  const playlist = [];
+  let index = 0;
+
+  fetch(metadataUrl)
+    .then(response => response.json())
+    .then(data => {
+      const files = data.files;
+
+      files.forEach(file => {
+        if (file.name.endsWith(".mp4")) {
+          playlist.push(`https://archive.org/download/${item}/${file.name}`);
+        }
+      });
+
+      if (playlist.length > 0) {
+        playNext();
+      } else {
+        alert("No MP4 files found in this item.");
+      }
+    });
+
+  const player = document.getElementById("player");
+
+  function playNext() {
+    player.src = playlist[index];
+    player.play();
+    index = (index + 1) % playlist.length;
+  }
+
+  player.addEventListener("ended", playNext);
+</script>
+
+</body>
+</html>
