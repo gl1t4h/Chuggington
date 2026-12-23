@@ -1,50 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Chuggington</title>
-<style>
-  body { margin: 0; background: black; }
-  video { width: 100vw; height: 100vh; object-fit: cover; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permission Notice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .notice {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .signature {
+            margin-top: 20px;
+            font-style: italic;
+            color: #555;
+        }
+    </style>
 </head>
 <body>
-
-<video id="player" controls autoplay></video>
-
-<script>
-  const item = "chuggington_202608"; // archive.org item name
-  const metadataUrl = `https://archive.org/metadata/${item}`;
-  const playlist = [];
-  let index = 0;
-
-  fetch(metadataUrl)
-    .then(response => response.json())
-    .then(data => {
-      const files = data.files;
-
-      files.forEach(file => {
-        if (file.name.endsWith(".mp4")) {
-          playlist.push(`https://archive.org/download/${item}/${file.name}`);
-        }
-      });
-
-      if (playlist.length > 0) {
-        playNext();
-      } else {
-        alert("No MP4 files found in this item.");
-      }
-    });
-
-  const player = document.getElementById("player");
-
-  function playNext() {
-    player.src = playlist[index];
-    player.play();
-    index = (index + 1) % playlist.length;
-  }
-
-  player.addEventListener("ended", playNext);
-</script>
-
+    <div class="notice">
+        <p>Manma has permission from Another Axiom to port their Unreal Engine game to Unity.</p>
+        <div class="signature">Signed - AnotherAxiom</div>
+    </div>
 </body>
 </html>
